@@ -1,28 +1,26 @@
 const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
 
 const rawApiBase = (import.meta.env.VITE_API_URL || '').trim();
+const isVercelStaging =
+  typeof window !== 'undefined' && window.location.hostname.toLowerCase() === 'afro-genie-staging.vercel.app';
 
 const resolveFallbackApiBase = (): string => {
-  if (typeof window === 'undefined') {
-    return '/api';
-  }
-
-  const host = window.location.hostname.toLowerCase();
-
-  if (host === 'afro-genie-staging.vercel.app') {
-    return 'https://afro-genie-backend-production.up.railway.app/api';
-  }
   return '/api';
 };
 
-export const API_BASE_URL = rawApiBase
-  ? trimTrailingSlash(rawApiBase)
-  : trimTrailingSlash(resolveFallbackApiBase());
+export const API_BASE_URL = isVercelStaging
+  ? '/api'
+  : rawApiBase
+    ? trimTrailingSlash(rawApiBase)
+    : trimTrailingSlash(resolveFallbackApiBase());
 
 const isAbsoluteUrl = (value: string): boolean => /^https?:\/\//i.test(value);
 
 const BROKEN_IMAGE_HOSTS = new Set(['images.afrogenie.dev']);
-const BACKEND_UPLOAD_HOSTS = new Set(['afro-genie-backend-production.up.railway.app']);
+const BACKEND_UPLOAD_HOSTS = new Set([
+  'afro-genie-backend-production-01127e3c.up.railway.app',
+  'afro-genie-backend-production.up.railway.app',
+]);
 const API_ORIGIN = /^https?:\/\/[^/]+/i.exec(API_BASE_URL)?.[0] ?? '';
 const FACEBOOK_CDN_HOST = /\.fbcdn\.net$/i;
 
@@ -110,6 +108,7 @@ export const toMediaUrl = (url: unknown): string => {
   if (!resolved) return '';
   if (isAbsoluteUrl(resolved)) return resolved;
   if (resolved.startsWith('/uploads/')) {
+    if (API_BASE_URL.startsWith('/')) return resolved;
     const origin = API_BASE_URL.replace(/\/api\/?$/, '');
     return `${origin}${resolved}`;
   }
