@@ -102,6 +102,7 @@ const GenreBackfillPanel: React.FC<{ onCompleted?: () => void }> = ({ onComplete
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const refreshPreview = async (nextScope: Scope = scope) => {
     setLoadingPreview(true);
@@ -206,12 +207,33 @@ const GenreBackfillPanel: React.FC<{ onCompleted?: () => void }> = ({ onComplete
   const active = Boolean(jobId && job && !isTerminal(job.status));
 
   return (
-    <section aria-labelledby="genre-backfill-heading" className="space-y-4 rounded-lg border border-gray-700 bg-gray-800 p-4 sm:p-6">
+    <section aria-labelledby="genre-backfill-heading" className="rounded-lg border border-gray-700 bg-gray-800 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="genre-backfill-heading" className="text-xl font-semibold text-white">MusicBrainz genre backfill</h2>
           <p className="mt-1 text-sm text-gray-400">Assign approved African genres to songs and artists. MusicBrainz is free, needs no API key, and is rate-limited to protect the service.</p>
         </div>
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-controls="genre-backfill-content"
+          className="min-h-[40px] rounded-md border border-gray-600 px-3 py-2 text-sm text-gray-200 hover:bg-gray-700"
+        >
+          {expanded ? 'Collapse' : 'Expand'}
+        </button>
+      </div>
+
+      {!expanded && (
+        <p className="mt-3 text-sm text-gray-400">
+          {preview ? `${preview.eligible} item(s) in ${scope} scope` : 'Collapsed to keep the dashboard clean.'}
+          {job?.status ? ` Last job: ${job.status}.` : ''}
+        </p>
+      )}
+
+      {expanded && (
+      <div id="genre-backfill-content" className="mt-4 space-y-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex gap-2">
           <select
             value={scope}
@@ -404,6 +426,8 @@ const GenreBackfillPanel: React.FC<{ onCompleted?: () => void }> = ({ onComplete
       </div>
 
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+      </div>
+      )}
     </section>
   );
 };

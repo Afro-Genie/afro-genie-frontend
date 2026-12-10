@@ -62,6 +62,7 @@ export default defineConfig(({ mode }) => {
     const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:4000';
     return {
       server: {
+        allowedHosts: ['.vercel.run'],
         port: 3000,
         strictPort: true,
         host: '127.0.0.1',

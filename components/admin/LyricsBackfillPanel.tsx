@@ -84,6 +84,7 @@ const LyricsBackfillPanel: React.FC = () => {
   const [editLrc, setEditLrc] = useState('');
   const [savingManual, setSavingManual] = useState(false);
   const [manualMsg, setManualMsg] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
 
   const refreshPreview = async (nextScope: Scope = scope) => {
     setLoadingPreview(true); setError(null);
@@ -159,12 +160,33 @@ const LyricsBackfillPanel: React.FC = () => {
   const active = Boolean(jobId && job && !isTerminal(job.status));
 
   return (
-    <section aria-labelledby="lyrics-backfill-heading" className="space-y-4 rounded-lg border border-gray-700 bg-gray-800 p-4 sm:p-6">
+    <section aria-labelledby="lyrics-backfill-heading" className="rounded-lg border border-gray-700 bg-gray-800 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="lyrics-backfill-heading" className="text-xl font-semibold text-white">YouTube lyrics backfill</h2>
           <p className="mt-1 text-sm text-gray-400">Backfill missing lyrics by scope. Provider misses are tracked separately so new songs are not blocked by previously ineligible songs.</p>
         </div>
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-controls="lyrics-backfill-content"
+          className="min-h-[40px] rounded-md border border-gray-600 px-3 py-2 text-sm text-gray-200 hover:bg-gray-700"
+        >
+          {expanded ? 'Collapse' : 'Expand'}
+        </button>
+      </div>
+
+      {!expanded && (
+        <p className="mt-3 text-sm text-gray-400">
+          {preview ? `${preview.eligible} item(s) in ${scope} scope` : 'Collapsed to keep the dashboard clean.'}
+          {job?.status ? ` Last job: ${job.status}.` : ''}
+        </p>
+      )}
+
+      {expanded && (
+      <div id="lyrics-backfill-content" className="mt-4 space-y-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex gap-2">
           <select value={scope} onChange={(e) => setScope(e.target.value as Scope)} className="rounded-md border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-gray-200">
             <option value="new">New / never-missed</option>
@@ -227,6 +249,8 @@ const LyricsBackfillPanel: React.FC = () => {
       </div>
 
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+      </div>
+      )}
     </section>
   );
 };
