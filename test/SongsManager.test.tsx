@@ -128,7 +128,7 @@ describe('SongsManager', () => {
           title: 'Nested Song',
           artist: { id: 'artist-2', name: 'Burna Boy', imageUrl: null, genres: ['Afrobeats'] },
           genre: { id: 'genre-2', name: 'Afrobeats', imageUrl: null, genres: [] },
-          imageUrl: 'https://afro-genie-backend-production.up.railway.app/uploads/cover.jpg',
+          imageUrl: 'https://afro-genie-backend-production-01127e3c.up.railway.app/uploads/cover.jpg',
         }],
         total: 1,
         totalPages: 1,
