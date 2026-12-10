@@ -171,9 +171,7 @@ const StorePage: React.FC = () => {
 
         {!loading && featured.length > 0 && (
           <div className="mb-10">
-            <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <span>Ã¢Ëœâ€¦</span> Featured
-            </h2>
+            <h2 className="text-lg font-bold text-white mb-3">Featured</h2>
             <div className="flex gap-4 overflow-x-auto pb-2">
               {featured.map((item) => (
                 <button
@@ -195,9 +193,7 @@ const StorePage: React.FC = () => {
 
         {!loading && offers.length > 0 && (
           <div className="mb-10">
-            <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
-              <span>Ã¢ÂÂ³</span> Limited-Time Offers
-            </h2>
+            <h2 className="text-lg font-bold text-white mb-3">Limited-Time Offers</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {offers.map((offer) => (
                 <div

@@ -38,8 +38,8 @@ Set these in `.env.local`:
 
 Set `VITE_API_URL` to your backend base path including `/api`.
 
-- Staging example: `https://afro-genie-backend-production.up.railway.app/api`
-- Production example: `https://afro-genie-backend-production.up.railway.app/api`
+- Staging example: `https://afro-genie-backend-production-01127e3c.up.railway.app/api`
+- Production example: `https://afro-genie-backend-production-01127e3c.up.railway.app/api`
 
 Automated commands:
 
